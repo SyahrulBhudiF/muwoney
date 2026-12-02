@@ -1,0 +1,16 @@
+services:
+  db:
+    image: pgvector/pgvector:pg19
+    container_name: muwoney-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: muwoney
+      POSTGRES_PASSWORD: ilovemuwoney
+      POSTGRES_DB: muwoney_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - muwoney-data:/var/lib/postgresql
+  
+volumes:
+  muwoney-data:
