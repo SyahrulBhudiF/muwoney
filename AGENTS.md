@@ -47,3 +47,5 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 - `queues-and-workflows` — Queued jobs, durable workflows, events, listeners, and scheduled tasks.
 - `testing-laravel-rust-apps` — Writing feature tests, database/factory/seeder setup, faking subsystems, and testing jobs and scheduled code directly.
 - `inertia-frontend` — Building Inertia v3 + React + TypeScript pages, forms, shared props, and Vite Plus assets.
+- `writing-commit-messages` — Conventional Commit messages with types, scopes, bodies, and trailers.
+- `writing-pull-requests` — PR titles and descriptions with summary, changes, verification, and risk notes.
