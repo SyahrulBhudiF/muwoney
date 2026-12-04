@@ -23,7 +23,9 @@ This is a full-stack Laravel for Rust application with an Inertia + React + Type
 - Lint Rust: `cargo clippy --all-targets`
 - Format Rust: `cargo fmt`
 - Typecheck frontend: `npm run types:check`
-- Lint/format frontend: `npm run check` / `npm run check:fix`
+- Lint frontend: `npm run lint` / `npm run lint:fix`
+- Format frontend: `npm run format` / `npm run format:check`
+- Check format, lint, and types together: `npm run check` / `npm run check:fix`
 - Build frontend assets: `npm run build` (or `npm run build:ssr` for SSR)
 
 ## Conventions

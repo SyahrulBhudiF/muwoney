@@ -33,7 +33,7 @@ setup            # create .env, generate APP_KEY, build frontend assets
 devenv up        # Postgres, Redis, queue worker, and Vite on http://localhost:8000
 ```
 
-`devenv up` runs pending migrations before it starts the app. Inside the shell, run `cargo test` for the test suite and `npm run types:check` to typecheck the frontend.
+`devenv up` runs pending migrations before it starts the app. Inside the shell, run `cargo test` for the test suite, `npm run check` to format, lint, and typecheck the frontend, and `npm run types:check` to typecheck only.
 
 ## Learning Laravel
 
