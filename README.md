@@ -17,6 +17,24 @@ Laravel for Rust is a full-stack web framework built for ambitious applications.
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
+## Development environment
+
+The toolchain (Rust 1.99, Node.js 24, PostgreSQL 18 with pgvector, and Redis) is managed by [devenv](https://devenv.sh). Install devenv and direnv once:
+
+```sh
+nix profile install nixpkgs#devenv nixpkgs#direnv
+```
+
+Then, from the project root:
+
+```sh
+direnv allow     # or: devenv shell
+setup            # create .env, generate APP_KEY, build frontend assets
+devenv up        # Postgres, Redis, queue worker, and Vite on http://localhost:8000
+```
+
+`devenv up` runs pending migrations before it starts the app. Inside the shell, run `cargo test` for the test suite and `npm run types:check` to typecheck the frontend.
+
 ## Learning Laravel
 
 Laravel for Rust has extensive and thorough [documentation](https://laravel.com/rust/docs), making it a breeze to get started with the framework. If you're new to Laravel for Rust, start with the [installation guide](https://laravel.com/rust/docs/installation).

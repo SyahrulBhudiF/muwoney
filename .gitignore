@@ -15,3 +15,12 @@
 # Local environment
 .env
 /.cargo/config.local.toml
+
+# Devenv and direnv
+.devenv*
+/.direnv
+devenv.local.nix
+devenv.local.yaml
+
+# Generated portal state
+.amp/portals/
