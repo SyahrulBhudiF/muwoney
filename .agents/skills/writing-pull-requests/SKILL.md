@@ -52,7 +52,7 @@ Amp-Thread-ID: https://ampcode.com/threads/T-…
 2. Run the checks for the areas the PR touches: `cargo test`, `cargo clippy --all-targets`, `cargo fmt --check`, `npm run check`, and `npm run build`.
 3. Push the branch, then create the PR with a body file:
    ```sh
-   gh pr create --repo chocomaltt/muwoney --base main --head SyahrulBhudiF:amp/setup \
+   gh pr create --repo chocomaltt/muwoney --base main --head <owner>:<branch> \
      --title "chore(orb): prepare the repository for Amp orbs" --body-file /tmp/pr.md
    ```
 4. Read the created PR back with `gh pr view <number> --repo chocomaltt/muwoney` and check the body renders as intended.
