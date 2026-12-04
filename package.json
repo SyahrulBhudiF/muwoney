@@ -10,6 +10,10 @@
         "build:ssr": "vp build && vp build --ssr",
         "ssr": "node bootstrap/ssr/app.js",
         "types:check": "tsc --noEmit",
+        "lint": "vp lint resources/js vite.config.ts",
+        "lint:fix": "vp lint resources/js vite.config.ts --fix",
+        "format": "vp fmt resources/js resources/css vite.config.ts --write",
+        "format:check": "vp fmt resources/js resources/css vite.config.ts --check",
         "check": "vp check",
         "check:fix": "vp check --fix"
     },

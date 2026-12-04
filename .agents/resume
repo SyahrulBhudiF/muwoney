@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Amp restarts declared services when an orb wakes; wait briefly for them before repairing.
+for _ in $(seq 1 10); do
+	if (exec 3<>/dev/tcp/127.0.0.1/5432) 2>/dev/null; then
+		exit 0
+	fi
+	sleep 0.5
+done
+
+amp_bin="$HOME/.amp/bin/amp"
+if [ ! -x "$amp_bin" ]; then
+	amp_bin="$(command -v amp || true)"
+fi
+
+if [ -n "$amp_bin" ]; then
+	mkdir -p "$HOME/.cache/amp/logs"
+	"$amp_bin" orb services ensure >>"$HOME/.cache/amp/logs/muwoney-resume.log" 2>&1 || true
+fi

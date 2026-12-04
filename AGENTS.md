@@ -23,7 +23,9 @@ This is a full-stack Laravel for Rust application with an Inertia + React + Type
 - Lint Rust: `cargo clippy --all-targets`
 - Format Rust: `cargo fmt`
 - Typecheck frontend: `npm run types:check`
-- Lint/format frontend: `npm run check` / `npm run check:fix`
+- Lint frontend: `npm run lint` / `npm run lint:fix`
+- Format frontend: `npm run format` / `npm run format:check`
+- Check format, lint, and types together: `npm run check` / `npm run check:fix`
 - Build frontend assets: `npm run build` (or `npm run build:ssr` for SSR)
 
 ## Conventions
@@ -45,3 +47,5 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 - `queues-and-workflows` — Queued jobs, durable workflows, events, listeners, and scheduled tasks.
 - `testing-laravel-rust-apps` — Writing feature tests, database/factory/seeder setup, faking subsystems, and testing jobs and scheduled code directly.
 - `inertia-frontend` — Building Inertia v3 + React + TypeScript pages, forms, shared props, and Vite Plus assets.
+- `writing-commit-messages` — Conventional Commit messages with types, scopes, bodies, and trailers.
+- `writing-pull-requests` — PR titles and descriptions with summary, changes, verification, and risk notes.

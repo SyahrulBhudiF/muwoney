@@ -1,0 +1,10 @@
+services:
+  web:
+    command: >-
+      devenv shell -- bash -c 'rm -f public/hot && npm run build' &&
+      devenv up server queue watch
+    port: 8000
+    health: /up
+    portal:
+      title: Muwoney
+      description: Dev server with Postgres, Redis, queue worker, and live asset rebuilds.

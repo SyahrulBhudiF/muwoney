@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+repo_root="$PWD"
+started_at=$SECONDS
+
+step() {
+	printf '\n[setup +%ss] %s\n' "$((SECONDS - started_at))" "$*"
+}
+
+step "Checking Nix"
+if ! command -v nix >/dev/null 2>&1; then
+	echo "Nix is required but was not found on PATH." >&2
+	exit 1
+fi
+
+step "Installing devenv and direnv"
+if ! command -v devenv >/dev/null 2>&1; then
+	nix profile install --accept-flake-config nixpkgs#devenv nixpkgs#direnv
+	export PATH="$HOME/.nix-profile/bin:$PATH"
+fi
+
+step "Preparing the devenv shell"
+devenv shell -- true
+
+step "Preparing the application"
+devenv shell -- bash -c 'setup'
+
+step "Compiling Rust targets"
+devenv shell -- bash -c 'cargo build --all-targets'
+
+step "Exporting the development environment"
+mkdir -p "$HOME/.config/muwoney"
+devenv print-dev-env >"$HOME/.config/muwoney/devenv-env.sh"
+
+step "Installing the login-shell hook"
+hook_marker="# muwoney devenv environment"
+if ! grep -Fqx "$hook_marker" "$HOME/.bash_profile" 2>/dev/null; then
+	cat >>"$HOME/.bash_profile" <<EOF
+
+$hook_marker
+if [[ "\${PWD}" == "$repo_root" && -f "\$HOME/.config/muwoney/devenv-env.sh" && -z "\${MUWONEY_DEVENV_ENV:-}" ]]; then
+	export MUWONEY_DEVENV_ENV=1
+	source "\$HOME/.config/muwoney/devenv-env.sh"
+fi
+EOF
+fi
+
+step "Done in $((SECONDS - started_at))s"
