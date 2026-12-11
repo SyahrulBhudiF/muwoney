@@ -25,6 +25,7 @@ in
   services.postgres = {
     enable = true;
     package = pkgs.postgresql_18;
+    port = 5432;
     extensions = ps: [ ps.pgvector ];
     listen_addresses = "127.0.0.1";
     initialDatabases = [
