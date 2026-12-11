@@ -66,6 +66,28 @@ in
 
     vite.exec = "npm run dev:vite";
 
+    # Watcher-free processes for the supervised portal service, which cannot rely on inotify.
+    serve = {
+      exec = ''
+        cargo run --quiet -- migrate
+        exec cargo run -- serve
+      '';
+      after = [
+        "devenv:processes:postgres"
+        "devenv:processes:redis"
+      ];
+      start.enable = false;
+    };
+
+    worker = {
+      exec = "cargo run -- queue:work";
+      after = [
+        "devenv:processes:postgres"
+        "devenv:processes:redis"
+      ];
+      start.enable = false;
+    };
+
     # Builds the assets the portal serves, since an HTTPS portal cannot load the HTTP dev server.
     watch = {
       exec = "vp build --watch";

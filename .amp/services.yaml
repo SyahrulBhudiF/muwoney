@@ -2,7 +2,7 @@ services:
   web:
     command: >-
       devenv shell -- bash -c 'rm -f public/hot && npm run build' &&
-      devenv up server queue watch
+      devenv up serve worker
     port: 8000
     health: /up
     portal:
