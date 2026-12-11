@@ -16,7 +16,7 @@ Consult `<docs>/inertia.md` (via `.agents/skills/writing-laravel-rust-apps/scrip
 - `resources/css/app.css` — Tailwind CSS v4 entry point.
 - `src/http/middleware/handle_inertia_requests.rs` — Shared props, root view, error page, and asset versioning.
 
-Put reusable components in `resources/js/components/`, layouts in `resources/js/layouts/`, and shared types in `resources/js/types/`. Keep types used by only one page in the page file.
+Put reusable components in `resources/js/components/`, layouts in `resources/js/layouts/`, and shared types in `resources/js/types/`. Each feature lives in `resources/js/pages/<Feature>/` (pages, schema, components); the shared form kit is `resources/js/components/form/` and its logic is `resources/js/lib/form/`. Keep types used by only one page in the page file.
 
 ## Backend-to-Frontend Conventions
 
@@ -31,7 +31,7 @@ Put reusable components in `resources/js/components/`, layouts in `resources/js/
 
 - Type every page component's props explicitly to match the Rust `props! { ... }` payload.
 - Always use Inertia's `<Link>` component (not `<a>` tags) for internal links so navigation stays client-side.
-- Prefer Inertia's `<Form>` component from `@inertiajs/react` for form submissions (it handles CSRF, validation errors, `processing`, and resets cleanly). Use `useForm` only when you need programmatic control, and never submit raw `<form>` elements without Inertia.
+- Build forms with TanStack Form through `useAppForm` from `@/components/form` and submit with `useInertiaSubmit` from `@/lib/form/inertia`; load the `building-inertia-forms` skill before touching a form. Do not use Inertia's `useForm` or `<Form>` component.
 - Always handle the initial `undefined` state with a loading or skeleton state when rendering deferred props.
 - Configure Tailwind CSS v4 theme tokens in `resources/css/app.css` with `@import "tailwindcss";` and `@theme` (do not create a `tailwind.config.js`). Avoid deprecated v3 utilities (`bg-opacity-*` → `bg-blue-500/50`, `flex-shrink-*` → `shrink-*`, `flex-grow-*` → `grow-*`), prefer `gap-*` over margins for spacing between siblings, and match existing `dark:` variants if the app supports dark mode.
 - If SSR is enabled, keep initial server and client renders identical—pass timestamps, locale, or random values from Rust props, or initialize browser-only state inside `useEffect`.

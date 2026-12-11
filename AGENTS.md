@@ -13,7 +13,9 @@ This is a full-stack Laravel for Rust application with an Inertia + React + Type
 - `src/console/` — Console commands.
 - `src/events/` & `src/listeners/` — Application events and listeners.
 - `database/migrations/` — SQL migrations.
-- `resources/js/pages/` — Inertia React page components.
+- `resources/js/pages/` — Inertia pages grouped by feature; each feature folder also holds its `schema.ts` and `components/` (`pages/Transactions/Create.tsx`).
+- `resources/js/components/form/` — form UI kit (`useAppForm`, field components).
+- `resources/js/lib/form/` — form logic (contexts, error helpers, Inertia submit adapter).
 - `tests/` — Feature and direct component tests (`#[laravel::test]`).
 
 ## Commands
@@ -46,6 +48,7 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 - `auth-and-authorization` — Session/request authentication, auth pages, `#[policy]` structs, and permission checks.
 - `queues-and-workflows` — Queued jobs, durable workflows, events, listeners, and scheduled tasks.
 - `testing-laravel-rust-apps` — Writing feature tests, database/factory/seeder setup, faking subsystems, and testing jobs and scheduled code directly.
-- `inertia-frontend` — Building Inertia v3 + React + TypeScript pages, forms, shared props, and Vite Plus assets.
+- `inertia-frontend` — Building Inertia v3 + React + TypeScript pages, shared props, and Vite Plus assets.
+- `building-inertia-forms` — TanStack Form + Zod forms that submit through Inertia, with server errors, conditional fields, and arrays.
 - `writing-commit-messages` — Conventional Commit messages with types, scopes, bodies, and trailers.
 - `writing-pull-requests` — PR titles and descriptions with summary, changes, verification, and risk notes.
