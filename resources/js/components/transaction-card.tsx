@@ -2,6 +2,7 @@ import type { ComponentProps } from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 
 import { Card } from '@/components/ui/card';
+import { formatCurrency } from '@/lib/currency';
 import { cn } from '@/lib/utils';
 
 const toneVariants = cva('', {
@@ -17,12 +18,6 @@ const toneVariants = cva('', {
     defaultVariants: {
         tone: 'positive',
     },
-});
-
-const rupiah = new Intl.NumberFormat('id-ID', {
-    style: 'currency',
-    currency: 'IDR',
-    maximumFractionDigits: 0,
 });
 
 type TransactionCardProps = Omit<ComponentProps<'div'>, 'children'> &
@@ -56,7 +51,7 @@ function TransactionCard({ amount, category, tone, label = 'Transaction', classN
 
                 <div className="relative px-4 pt-[37px]">
                     <p className="text-lg">{label}</p>
-                    <p className="mt-0.5 text-2xl font-bold">{rupiah.format(amount)}</p>
+                    <p className="mt-0.5 text-2xl font-bold">{formatCurrency(amount, 'IDR', 'id-ID')}</p>
                     <p className="mt-1.5 text-[15px] text-muted-foreground dark:text-foreground/85">{category}</p>
                 </div>
             </Card>
