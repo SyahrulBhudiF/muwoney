@@ -48,6 +48,12 @@
     --wants: #fbddda;
     --future: #f8edc3;
     --income: #a7c9f9;
+    --positive: #a7cf9f;
+    --income-fold: #8fb8f0;
+    --needs-fold: #bfcfeb;
+    --wants-fold: #e6bbb5;
+    --future-fold: #e3d295;
+    --positive-fold: #84ae7d;
 }
 
 .dark {
@@ -86,6 +92,12 @@
     --wants: #50413b;
     --future: #575c32;
     --income: #2f4055;
+    --positive: #354d3c;
+    --income-fold: #3f5570;
+    --needs-fold: #59718d;
+    --wants-fold: #855e56;
+    --future-fold: #806d45;
+    --positive-fold: #58765e;
 }
 
 @theme inline {
@@ -129,6 +141,12 @@
     --color-wants: var(--wants);
     --color-future: var(--future);
     --color-income: var(--income);
+    --color-positive: var(--positive);
+    --color-income-fold: var(--income-fold);
+    --color-needs-fold: var(--needs-fold);
+    --color-wants-fold: var(--wants-fold);
+    --color-future-fold: var(--future-fold);
+    --color-positive-fold: var(--positive-fold);
     --radius-sm: calc(var(--radius) * 0.6);
     --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
