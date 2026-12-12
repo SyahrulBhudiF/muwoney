@@ -1,20 +1,11 @@
 import { Moon, Sun } from 'lucide-react';
-import { useSyncExternalStore } from 'react';
 
 import { Button } from '@/components/ui/button';
-
-function subscribe(onChange: () => void) {
-    const observer = new MutationObserver(onChange);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-    return () => observer.disconnect();
-}
+import { useThemeStore } from '@/stores/theme';
 
 export function ThemeToggle() {
-    const dark = useSyncExternalStore(
-        subscribe,
-        () => document.documentElement.classList.contains('dark'),
-        () => false,
-    );
+    const dark = useThemeStore((state) => state.dark);
+    const toggleTheme = useThemeStore((state) => state.toggleTheme);
 
     return (
         <Button
@@ -24,15 +15,7 @@ export function ThemeToggle() {
             aria-label="Dark mode"
             aria-pressed={dark}
             className="relative shrink-0 rounded-lg motion-reduce:transition-none"
-            onClick={() => {
-                const nextDark = !document.documentElement.classList.contains('dark');
-                document.documentElement.classList.toggle('dark', nextDark);
-                try {
-                    localStorage.setItem('muwoney-theme', nextDark ? 'dark' : 'light');
-                } catch {
-                    // The theme still works for this visit if storage is unavailable.
-                }
-            }}
+            onClick={toggleTheme}
         >
             <Sun
                 aria-hidden="true"

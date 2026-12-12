@@ -1,10 +1,10 @@
 import { Head } from '@inertiajs/react';
 import { useState } from 'react';
-import type { DateRange } from 'react-day-picker';
 
 import { DateFilter } from '@/components/date-filter';
 import { FilterOptions, FilterPopover } from '@/components/filter';
 import { AppLayout } from '@/layouts/app-layout';
+import type { DateRange } from '@/lib/date';
 
 const categories = [
     { value: 'income', label: 'Income', color: 'bg-[#a7cf9f] dark:bg-[#476a45]' },
