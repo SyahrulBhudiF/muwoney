@@ -1,5 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { CalendarClock, Grid2X2, LayoutGrid, Repeat2, X } from 'lucide-react';
+import { type ReactNode } from 'react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -19,14 +20,7 @@ const upcomingPages = [
     { label: 'Periods', icon: CalendarClock },
 ];
 
-const filters = [
-    { label: 'Income', color: 'bg-[#a7cf9f] dark:bg-[#476a45]' },
-    { label: 'Needs', color: 'bg-needs' },
-    { label: 'Wants', color: 'bg-wants' },
-    { label: 'Future', color: 'bg-future' },
-];
-
-export function AppSidebar() {
+export function AppSidebar({ filters }: { filters?: ReactNode }) {
     const { setOpenMobile } = useSidebar();
 
     return (
@@ -73,17 +67,12 @@ export function AppSidebar() {
                     </SidebarMenu>
                 </nav>
 
-                <section aria-label="Quick filters" className="mx-6 mt-6 border-t border-sidebar-border pt-5">
-                    <p className="text-[11px] font-medium text-muted-foreground">QUICK FILTERS</p>
-                    <ul className="mt-2 flex flex-col gap-0.5">
-                        {filters.map(({ label, color }) => (
-                            <li key={label} className="flex h-8 items-center gap-3 text-sm">
-                                <span className={`size-4 rounded-sm ${color}`} aria-hidden="true" />
-                                {label}
-                            </li>
-                        ))}
-                    </ul>
-                </section>
+                {filters && (
+                    <section aria-label="Quick filters" className="mx-6 mt-6 border-t border-sidebar-border pt-5">
+                        <p className="text-[11px] font-medium text-muted-foreground">QUICK FILTERS</p>
+                        <div className="mt-2">{filters}</div>
+                    </section>
+                )}
             </SidebarContent>
 
             <SidebarFooter className="items-start gap-4 px-6 pt-10 pb-6">
