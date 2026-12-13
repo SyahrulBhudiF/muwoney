@@ -4,6 +4,24 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
+        <script>
+            try {
+                const saved = localStorage.getItem('muwoney-theme');
+                let dark = matchMedia('(prefers-color-scheme: dark)').matches;
+                if (saved === 'dark' || saved === 'light') {
+                    dark = saved === 'dark';
+                    try {
+                        localStorage.setItem('muwoney-theme', JSON.stringify({ state: { dark }, version: 0 }));
+                    } catch {}
+                } else if (saved) {
+                    const theme = JSON.parse(saved);
+                    if (typeof theme?.state?.dark === 'boolean') dark = theme.state.dark;
+                }
+                document.documentElement.classList.toggle('dark', dark);
+            } catch {
+                document.documentElement.classList.toggle('dark', matchMedia('(prefers-color-scheme: dark)').matches);
+            }
+        </script>
         {{ vite_react_refresh() }}
         {{ vite("resources/js/app.tsx", "resources/js/pages/" ~ page.component ~ ".tsx") }}
         {{ inertia_head }}

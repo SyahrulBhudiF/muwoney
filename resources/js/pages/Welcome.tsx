@@ -1,73 +1,41 @@
-import { useEffect, useRef, useState } from 'react';
+import { Head } from '@inertiajs/react';
+import { useState } from 'react';
 
-import laravel from '../../images/laravel.svg';
-import sky from '../../images/sky.webp';
+import { DateFilter } from '@/components/date-filter';
+import { FilterOptions, FilterPopover } from '@/components/filter';
+import { AppLayout } from '@/layouts/app-layout';
+import type { DateRange } from '@/lib/date';
 
-interface Props {
-    laravelVersion: string;
-}
+const categories = [
+    { value: 'income', label: 'Income', color: 'bg-[#a7cf9f] dark:bg-[#476a45]' },
+    { value: 'needs', label: 'Needs', color: 'bg-needs' },
+    { value: 'wants', label: 'Wants', color: 'bg-wants' },
+    { value: 'future', label: 'Future', color: 'bg-future' },
+] as const;
 
-const docs = 'https://laravel.com/rust/docs';
+type Category = (typeof categories)[number]['value'];
 
-export default function Welcome({ laravelVersion }: Props) {
-    return (
-        <>
-            <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-white text-[#706f6c]">
-                <Terrain />
-
-                <footer className="absolute inset-x-0 bottom-6 flex items-center justify-center gap-4">
-                    <img
-                        src={laravel}
-                        alt="Laravel"
-                        title={`Laravel for Rust v${laravelVersion}`}
-                        className="h-6 w-auto opacity-65"
-                    />
-                    <a
-                        href={docs}
-                        target="_blank"
-                        className="font-medium text-zinc-450 underline decoration-zinc-500/30 underline-offset-4 transition hover:decoration-zinc-500 text-[11px]"
-                    >
-                        Documentation
-                    </a>
-                </footer>
-            </div>
-        </>
+export default function Welcome() {
+    const [selectedCategories, setSelectedCategories] = useState<Category[]>(
+        categories.map((category) => category.value),
     );
-}
-
-/** Draws the WebGPU terrain, keeping the sky image for browsers without WebGPU. */
-function Terrain() {
-    const canvas = useRef<HTMLCanvasElement>(null);
-    const [rendering, setRendering] = useState(false);
-
-    useEffect(() => {
-        let stop: (() => void) | undefined;
-        let cancelled = false;
-
-        import('../welcome/terrain')
-            .then(({ renderTerrain }) => renderTerrain(canvas.current!))
-            .then((dispose) => {
-                if (cancelled) return dispose();
-                stop = dispose;
-                setRendering(true);
-            })
-            .catch(() => undefined);
-
-        return () => {
-            cancelled = true;
-            stop?.();
-        };
-    }, []);
+    const [dateRange, setDateRange] = useState<DateRange>();
+    const filterProps = { options: categories, value: selectedCategories, onValueChange: setSelectedCategories };
 
     return (
-        <>
-            {!rendering && (
-                <div
-                    className="absolute inset-0 bg-cover bg-top bg-no-repeat opacity-20"
-                    style={{ backgroundImage: `url(${sky})` }}
-                />
-            )}
-            <canvas ref={canvas} aria-hidden className="pointer-events-none absolute inset-0 size-full" />
-        </>
+        <AppLayout sidebarFilters={<FilterOptions {...filterProps} />}>
+            <Head title="My money" />
+            <div className="min-w-0 flex-1">
+                <header className="border-b border-border pr-10 pb-5">
+                    <h1 className="text-3xl font-bold tracking-tight">My money</h1>
+                    <p className="mt-1 text-[13px] text-muted-foreground">Your personal workspace</p>
+                </header>
+                <div className="flex flex-wrap gap-2 pt-5">
+                    <FilterPopover {...filterProps} />
+                    <DateFilter value={dateRange} onValueChange={setDateRange} />
+                </div>
+                <div className="py-10 text-sm text-muted-foreground">Your planner will appear here.</div>
+            </div>
+        </AppLayout>
     );
 }

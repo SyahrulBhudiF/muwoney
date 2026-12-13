@@ -167,3 +167,14 @@
         @apply font-sans;
     }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+    body,
+    [data-sidebar='sidebar'],
+    [data-slot='sidebar-inset'] {
+        transition:
+            background-color 300ms ease,
+            color 300ms ease,
+            border-color 300ms ease;
+    }
+}
