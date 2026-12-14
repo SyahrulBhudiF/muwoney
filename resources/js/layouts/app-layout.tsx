@@ -13,7 +13,7 @@ export function AppLayout({ children, sidebarFilters }: { children: ReactNode; s
                     <ThemeToggle />
                 </div>
                 <div className="flex items-start gap-2.5">
-                    <SidebarTrigger className="mt-0.5 size-8 rounded-lg" />
+                    <SidebarTrigger className="mt-0.5 size-8 rounded-lg max-sm:absolute max-sm:top-6 max-sm:left-5" />
                     {children}
                 </div>
             </SidebarInset>
