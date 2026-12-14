@@ -15,7 +15,7 @@ export function DateFilter({ value, onValueChange }: DateFilterProps) {
     const [today, setToday] = useState(() => new Date());
     const [month, setMonth] = useState(value?.from ?? today);
     const presets = getDatePresets(today);
-    const label = formatDateRange(value);
+    const label = presets.find((preset) => sameDateRange(value, preset.range))?.label ?? formatDateRange(value);
 
     return (
         <Popover
@@ -34,7 +34,7 @@ export function DateFilter({ value, onValueChange }: DateFilterProps) {
             </PopoverTrigger>
             <PopoverContent
                 align="start"
-                className="w-[min(36rem,calc(100vw-2rem))] gap-0 overflow-hidden rounded-xl p-0"
+                className="max-h-(--available-height) w-[min(36rem,calc(100vw-2rem))] gap-0 overflow-y-auto rounded-xl p-0"
             >
                 <PopoverTitle className="sr-only">Filter by date</PopoverTitle>
                 <div className="flex flex-col sm:flex-row">

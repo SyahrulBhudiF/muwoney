@@ -1,8 +1,11 @@
 import {
+    addDays,
     endOfMonth,
     endOfWeek,
     format,
     isSameDay,
+    isSameMonth,
+    isSameYear,
     startOfDay,
     startOfMonth,
     startOfWeek,
@@ -12,6 +15,25 @@ import {
 } from 'date-fns';
 
 export type DateRange = { from: Date | undefined; to?: Date | undefined };
+
+export function getWeekDays(date: Date): Date[] {
+    const start = startOfWeek(date, { weekStartsOn: 1 });
+    return Array.from({ length: 7 }, (_, day) => addDays(start, day));
+}
+
+export function formatWeek(date: Date): string {
+    const days = getWeekDays(date);
+    const start = days[0];
+    const end = days[6];
+    if (isSameMonth(start, end)) return `${format(start, 'd')}–${format(end, 'd MMM')}`;
+    if (isSameYear(start, end)) return `${format(start, 'd MMM')} – ${format(end, 'd MMM')}`;
+    return `${format(start, 'd MMM yyyy')} – ${format(end, 'd MMM yyyy')}`;
+}
+
+export function isWithinDateRange(date: Date, range: DateRange | undefined): boolean {
+    const day = startOfDay(date);
+    return (!range?.from || day >= startOfDay(range.from)) && (!range?.to || day <= startOfDay(range.to));
+}
 
 export function getDatePresets(date: Date): { label: string; range: DateRange | undefined }[] {
     const today = startOfDay(date);

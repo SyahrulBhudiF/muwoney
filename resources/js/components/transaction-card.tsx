@@ -25,11 +25,30 @@ type TransactionCardProps = Omit<ComponentProps<'div'>, 'children'> &
         amount: number;
         category: string;
         label?: string;
+        displayAmount?: string;
+        compact?: boolean;
     };
 
-function TransactionCard({ amount, category, tone, label = 'Transaction', className, ...props }: TransactionCardProps) {
+function TransactionCard({
+    amount,
+    category,
+    tone,
+    label = 'Transaction',
+    displayAmount,
+    compact = false,
+    className,
+    ...props
+}: TransactionCardProps) {
     return (
-        <div className={cn('relative h-[150px] w-50 text-foreground', toneVariants({ tone }), className)} {...props}>
+        <div
+            className={cn(
+                'relative h-[150px] w-50 text-foreground',
+                compact && 'aspect-[4/3] h-auto w-full',
+                toneVariants({ tone }),
+                className,
+            )}
+            {...props}
+        >
             <Card className="relative h-full gap-0 rounded-none bg-transparent py-0 shadow-none ring-0">
                 <svg viewBox="0 0 200 150" className="absolute inset-0 size-full" aria-hidden>
                     <path
@@ -49,10 +68,19 @@ function TransactionCard({ amount, category, tone, label = 'Transaction', classN
                     />
                 </svg>
 
-                <div className="relative px-4 pt-[37px]">
-                    <p className="text-lg">{label}</p>
-                    <p className="mt-0.5 text-2xl font-bold">{formatCurrency(amount, 'IDR', 'id-ID')}</p>
-                    <p className="mt-1.5 text-[15px] text-muted-foreground dark:text-foreground/85">{category}</p>
+                <div className={cn('relative px-4 pt-[37px]', compact && 'px-2.5 pt-[19%]')}>
+                    <p className={cn('text-lg', compact && 'text-xs')}>{label}</p>
+                    <p className={cn('mt-0.5 text-2xl font-bold', compact && 'text-sm')}>
+                        {displayAmount ?? formatCurrency(amount, 'IDR', 'id-ID')}
+                    </p>
+                    <p
+                        className={cn(
+                            'mt-1.5 text-[15px] text-muted-foreground dark:text-foreground/85',
+                            compact && 'mt-1 text-[10px]',
+                        )}
+                    >
+                        {category}
+                    </p>
                 </div>
             </Card>
         </div>
