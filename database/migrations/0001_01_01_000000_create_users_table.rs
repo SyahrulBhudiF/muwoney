@@ -3,11 +3,9 @@ use laravel::db::AnyTransaction;
 pub async fn migrate(tx: &mut AnyTransaction<'_>) -> laravel::Result<()> {
     tx.schema()
         .create("users", |table| {
-            table.id();
-            table.string("name");
-            table.string("email").unique();
-            table.timestamp("email_verified_at").nullable();
-            table.string("password");
+            table.uuid("id").primary();
+            table.string("username");
+            table.small_integer("payday_day").default(1);
             table.remember_token();
             table.timestamps();
         })
