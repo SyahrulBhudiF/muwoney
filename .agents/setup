@@ -24,15 +24,15 @@ fi
 step "Preparing the devenv shell"
 devenv shell -- true
 
+step "Exporting the development environment"
+mkdir -p "$HOME/.config/muwoney"
+devenv print-dev-env >"$HOME/.config/muwoney/devenv-env.sh"
+
 step "Preparing the application"
 devenv shell -- bash -c 'setup'
 
 step "Compiling Rust targets"
 devenv shell -- bash -c 'cargo build --all-targets'
-
-step "Exporting the development environment"
-mkdir -p "$HOME/.config/muwoney"
-devenv print-dev-env >"$HOME/.config/muwoney/devenv-env.sh"
 
 step "Installing the login-shell hook"
 hook_marker="# muwoney devenv environment"
@@ -40,9 +40,13 @@ if ! grep -Fqx "$hook_marker" "$HOME/.bash_profile" 2>/dev/null; then
 	cat >>"$HOME/.bash_profile" <<EOF
 
 $hook_marker
-if [[ "\${PWD}" == "$repo_root" && -f "\$HOME/.config/muwoney/devenv-env.sh" && -z "\${MUWONEY_DEVENV_ENV:-}" ]]; then
+if [[ ("\${PWD}" == "$repo_root" || "\${PWD}" == "$repo_root"/*) && -f "\$HOME/.config/muwoney/devenv-env.sh" && -z "\${MUWONEY_DEVENV_ENV:-}" ]]; then
 	export MUWONEY_DEVENV_ENV=1
+	__muwoney_pwd="\$PWD"
+	cd "$repo_root"
 	source "\$HOME/.config/muwoney/devenv-env.sh"
+	cd "\$__muwoney_pwd"
+	unset __muwoney_pwd
 fi
 EOF
 fi

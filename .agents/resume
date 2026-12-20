@@ -1,6 +1,25 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+repo_root="$(cd "$(dirname "$0")/.." && pwd)"
+
+# Reinstall the devenv login-shell hook because shared project snapshots reset ~/.bash_profile.
+hook_marker="# muwoney devenv environment"
+if ! grep -Fqx "$hook_marker" "$HOME/.bash_profile" 2>/dev/null; then
+	cat >>"$HOME/.bash_profile" <<EOF
+
+$hook_marker
+if [[ ("\${PWD}" == "$repo_root" || "\${PWD}" == "$repo_root"/*) && -f "\$HOME/.config/muwoney/devenv-env.sh" && -z "\${MUWONEY_DEVENV_ENV:-}" ]]; then
+	export MUWONEY_DEVENV_ENV=1
+	__muwoney_pwd="\$PWD"
+	cd "$repo_root"
+	source "\$HOME/.config/muwoney/devenv-env.sh"
+	cd "\$__muwoney_pwd"
+	unset __muwoney_pwd
+fi
+EOF
+fi
+
 # Amp restarts declared services when an orb wakes; wait briefly for them before repairing.
 for _ in $(seq 1 10); do
 	if (exec 3<>/dev/tcp/127.0.0.1/5432) 2>/dev/null; then
