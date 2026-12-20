@@ -1,8 +1,8 @@
 use laravel::model::{BelongsTo, Faker, IntoCreate, create, factory, model};
-use laravel::time::{Timestamp, ToSpan};
 use laravel::str::Uuid;
+use laravel::time::{Timestamp, ToSpan};
 
-use crate::models::{User};
+use crate::models::User;
 
 #[model]
 pub struct AllocationRule {
@@ -12,8 +12,6 @@ pub struct AllocationRule {
     pub wants_pct: f64,
     pub future_pct: f64,
     pub effective_from: Timestamp,
-    
-    #[default]
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
 
@@ -22,7 +20,6 @@ pub struct AllocationRule {
 }
 
 #[factory(AllocationRule)]
-
 pub struct AllocationRuleFactory;
 
 impl AllocationRuleFactory {
@@ -32,7 +29,7 @@ impl AllocationRuleFactory {
             needs_pct: 50.0,
             wants_pct: 30.0,
             future_pct: 20.0,
-            effective_from: fake.future(1.day())
+            effective_from: fake.future(1.day()),
         })
     }
 }

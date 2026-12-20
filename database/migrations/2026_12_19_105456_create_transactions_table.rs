@@ -6,7 +6,7 @@ pub async fn migrate(tx: &mut AnyTransaction<'_>) -> laravel::Result<()> {
             table.uuid("id").primary();
             table.foreign_uuid("user_id").constrained().cascade_on_delete();
             table.foreign_uuid("category_id").constrained().cascade_on_delete();
-            table.small_integer("amount").nullable();
+            table.big_integer("amount").nullable();
             table.string("note").nullable();
             table.timestamp("transaction_time");
             table.enumeration("status", ["confirmed", "pending_review"]);
